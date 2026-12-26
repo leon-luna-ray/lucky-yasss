@@ -1,14 +1,21 @@
 export const shuffleArray = (array) => {
-  for (let i = array.length - 1; i > 0; i--) {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  return array;
+  return shuffled;
 };
 
-export const generateWinnerArray = (length) => {
-  const winnerArray = new Array(length).fill(false);
-  const randomIndex = Math.floor(Math.random() * length);
-  winnerArray[randomIndex] = true;
-  return winnerArray;
-};
+export const createRound = (emojis) => ({
+  cards: shuffleArray(emojis),
+  winner: Math.floor(Math.random() * emojis.length),
+  flipped: [],
+});
+
+export const isWon = ({ flipped, winner }) => flipped.includes(winner);
+
+export const flipCard = (round, index) =>
+  isWon(round) || round.flipped.includes(index)
+    ? round
+    : { ...round, flipped: [...round.flipped, index] };

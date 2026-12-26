@@ -1,22 +1,30 @@
-import React, { useMemo } from 'react';
+import { ignoreHeldKey } from '../utils/events';
 
-const Card = ({ emoji, isWinner, isFlipped, onCardClick }) => {
-  const cardText = useMemo(() => {
-    return isWinner ? "You're a winner! YASSS!" : "Unlucky!";
-  }, [isWinner]);
+const keepFocus = (event) => event.preventDefault();
+
+const Card = ({ ref, emoji, position, isWinner, isFlipped, isLocked, onFlip }) => {
+  const result = isWinner ? 'YASSS!' : 'Unlucky!';
+  const name = `Card ${position}, ${emoji.name}`;
 
   return (
-    <div className={`flip-card ${isFlipped ? 'flip-on-click' : ''}`} onClick={onCardClick}>
-      <div className="flip-card-inner">
-        <div className="card card-front">
-          {emoji}
-        </div>
-        <div className="card card-back">
-          <p>{cardText}</p>
-        </div>
-      </div>
-    </div>
+    <button
+      ref={ref}
+      type="button"
+      className={`flip-card ${isFlipped ? 'is-flipped' : ''}`}
+      aria-label={isFlipped ? `${name}: ${result}` : name}
+      aria-disabled={isFlipped || isLocked}
+      onClick={onFlip}
+      onKeyDown={ignoreHeldKey}
+      onMouseDown={isLocked ? keepFocus : undefined}
+    >
+      <span className="flip-card-inner">
+        <span className="card card-front">{emoji.symbol}</span>
+        <span className={`card card-back ${isFlipped && isWinner ? 'card-winner' : ''}`}>
+          {isFlipped && result}
+        </span>
+      </span>
+    </button>
   );
-}
+};
 
 export default Card;

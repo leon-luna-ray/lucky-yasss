@@ -1,19 +1,27 @@
-import React from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import Game from './components/Game'
-import './assets/styles/main.css'
+import Game from './components/Game';
+import './assets/styles/main.css';
 
-const container = document.getElementById('app');
-const root = createRoot(container);
+const App = () => (
+  <>
+    <header className="container header">
+      <h1>Lucky Yasss</h1>
+      <p>Refresh if you're lucky!</p>
+    </header>
+    <main className="container">
+      <Game />
+    </main>
+    <footer className="container footer">
+      <p>
+        © {new Date().getFullYear()} <a href="https://www.rayluna.dev/">rayluna.dev</a>
+      </p>
+    </footer>
+  </>
+);
 
-
-const App = () => {
-
-    return (
-        <>
-            <Game />
-        </>
-    )
-}
-
-root.render(<App />, document.container);
+createRoot(document.getElementById('app')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
