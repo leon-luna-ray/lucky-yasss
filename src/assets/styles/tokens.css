@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --felt: #1c6f6d;
+  --felt-edge: #145657;
+  --panel: #104a4b;
+  --text: #fff6e0;
+  --card: #fff6e0;
+  --card-edge: #e2d3ab;
+  --card-back: #cfe3dc;
+  --card-back-text: #17484a;
+  --gold: #ffc93c;
+  --gold-edge: #c98a00;
+  --gold-text: #3a2600;
+  --font-display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --felt: #0b3134;
+    --felt-edge: #061f23;
+    --panel: #05191c;
+    --text: #f1e7cf;
+    --card: #e9dcbc;
+    --card-edge: #a8987099;
+    --card-back: #174b4d;
+    --card-back-text: #d9ebe4;
+  }
+}
