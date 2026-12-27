@@ -1,9 +1,9 @@
 # Lucky Yasss 🍀
 
-[![Deploy to Netlify](https://github.com/leon-luna-ray/lucky-yasss/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/lucky-yasss/actions/workflows/deploy.yml)
+[![Deploy to Netlify](https://github.com/leon-luna-ray/lucky-yasss/actions/workflows/deploy.yml/badge.svg?branch=master)](https://github.com/leon-luna-ray/lucky-yasss/actions/workflows/deploy.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Flucky-yasss.rayluna.app&label=website)](https://lucky-yasss.rayluna.app/)
-[![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/lucky-yasss/main)](https://github.com/leon-luna-ray/lucky-yasss/commits/main)
-[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Flucky-yasss%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
+[![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/lucky-yasss/master)](https://github.com/leon-luna-ray/lucky-yasss/commits/master)
+[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Flucky-yasss%2Fmaster%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
 
 Refresh if you're lucky! A quick game of chance: 18 emoji cards, one winner.
 
